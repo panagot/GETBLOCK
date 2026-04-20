@@ -28,7 +28,7 @@ const topicIconById: Record<string, LucideIcon> = {
 export function TopicIcon({ topicId }: { topicId: string }) {
   const Icon = topicIconById[topicId] ?? BookOpen
   return (
-    <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl border border-cyan-600/15 bg-cyan-50 text-cyan-700 dark:border-cyan-500/25 dark:bg-cyan-500/10 dark:text-cyan-300 sm:size-14">
+    <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl border border-blue-600/20 bg-blue-50 text-blue-800 dark:border-cyan-500/25 dark:bg-cyan-500/10 dark:text-cyan-300 sm:size-14">
       <Icon className="size-6 sm:size-7" aria-hidden />
     </span>
   )

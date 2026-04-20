@@ -70,11 +70,11 @@ export function PricingTablePanel() {
                 Shreds + Yellowstone combined (indicative)
               </td>
             </tr>
-            <tr className="bg-cyan-50/60 dark:bg-cyan-950/25">
+            <tr className="bg-blue-50/70 dark:bg-cyan-950/25">
               <td className="px-4 py-3 font-semibold text-slate-900 dark:text-white">
                 TradeFirst full stack
               </td>
-              <td className="px-4 py-3 font-mono font-semibold text-cyan-900 dark:text-cyan-200">
+              <td className="px-4 py-3 font-mono font-semibold text-blue-950 dark:text-cyan-200">
                 ~4–5k
               </td>
               <td className="px-4 py-3 text-slate-700 dark:text-slate-300">

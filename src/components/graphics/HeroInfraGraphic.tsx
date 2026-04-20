@@ -1,188 +1,301 @@
-/** Decorative mesh: clients → edge → dedicated Solana capacity (not to scale). */
+/**
+ * Hero diagram: vertical “execution ladder” — edge workloads merge through Solana
+ * into dedicated capacity (no hub-and-spoke; avoids orbit / label overlap).
+ */
 export function HeroInfraGraphic() {
+  const cx = 220
+  /** Edge row — all low-latency ingress roles share one plane */
+  const edge = {
+    y: 96,
+    pills: [
+      { id: 'hft', x: 108, label: 'HFT', w: 52 },
+      { id: 'feeds', x: 220, label: 'Feeds', w: 60 },
+      { id: 'mm', x: 332, label: 'MM', w: 52 },
+    ],
+  }
+  const sol = { cx, y: 168, w: 92, h: 44, rx: 14 }
+  /** Dedicated band; zone label sits under the Apps pill (bottom-left of panel) */
+  const dedicated = {
+    rect: { x: 32, y: 248, w: 376, h: 120 },
+    rowY: 300,
+    /** Baseline for “Dedicated capacity” — bottom-left of panel (same inset as “Edge plane”) */
+    labelX: 48,
+    labelY: 352,
+    pills: [
+      { id: 'apps', x: 132, label: 'Apps', w: 56 },
+      { id: 'mev', x: 220, label: 'MEV', w: 52 },
+      { id: 'routing', x: 308, label: 'Routing', w: 76 },
+    ],
+  }
+
+  const edgePanel = { x: 32, y: 36, w: 376, h: 96 }
+
+  /** Orthogonal trunk: three drops into one vertical spine to SOL */
+  const edgeMergeY = 128
+  const solTop = sol.y - sol.h / 2
+  const solBot = sol.y + sol.h / 2
+  const dedicatedPillTop = dedicated.rowY - 13
+
+  const trunkPathsLight = [
+    `M ${edge.pills[0].x} ${edge.y + 13} V ${edgeMergeY} H ${cx} V ${solTop}`,
+    `M ${edge.pills[1].x} ${edge.y + 13} V ${edgeMergeY} H ${cx} V ${solTop}`,
+    `M ${edge.pills[2].x} ${edge.y + 13} V ${edgeMergeY} H ${cx} V ${solTop}`,
+  ]
+  const fanPathsLight = [
+    `M ${cx} ${solBot} V ${dedicatedPillTop - 28} H ${dedicated.pills[0].x} V ${dedicatedPillTop}`,
+    `M ${cx} ${solBot} V ${dedicatedPillTop - 28} H ${dedicated.pills[1].x} V ${dedicatedPillTop}`,
+    `M ${cx} ${solBot} V ${dedicatedPillTop - 28} H ${dedicated.pills[2].x} V ${dedicatedPillTop}`,
+  ]
+
   return (
     <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
       <div
-        className="pointer-events-none absolute -inset-8 rounded-[2rem] bg-gradient-to-br from-cyan-400/25 via-emerald-400/12 to-violet-500/20 blur-3xl dark:from-cyan-500/30 dark:via-emerald-500/12 dark:to-violet-600/25"
+        className="pointer-events-none absolute -inset-8 rounded-[2rem] bg-gradient-to-br from-blue-600/12 via-slate-200/50 to-indigo-400/14 blur-3xl dark:from-cyan-500/20 dark:via-slate-900/40 dark:to-emerald-600/15"
         aria-hidden
       />
       <div
-        className="pointer-events-none absolute -inset-2 rounded-[1.75rem] ring-1 ring-cyan-500/15 dark:ring-cyan-400/20"
+        className="pointer-events-none absolute -inset-2 rounded-[1.75rem] ring-1 ring-slate-300/60 dark:ring-cyan-500/25"
         aria-hidden
       />
       <svg
-        viewBox="0 0 440 380"
-        className="relative w-full drop-shadow-md dark:drop-shadow-[0_0_32px_rgba(34,211,238,0.14)]"
+        viewBox="0 0 440 400"
+        className="relative w-full drop-shadow-[0_24px_56px_rgba(15,23,42,0.14)] dark:drop-shadow-[0_0_40px_rgba(34,211,238,0.12)]"
         role="img"
         aria-labelledby="hero-graphic-title hero-graphic-desc"
       >
-        <title id="hero-graphic-title">Infrastructure mesh illustration</title>
+        <title id="hero-graphic-title">Solana execution ladder</title>
         <desc id="hero-graphic-desc">
-          Stylized diagram showing trading clients connecting through an edge
-          layer to dedicated Solana nodes.
+          Edge workloads HFT, Feeds, and MM converge through Solana; dedicated capacity
+          runs Apps, MEV, and Routing below.
         </desc>
         <defs>
-          <linearGradient id="h-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#0891b2" />
-            <stop offset="55%" stopColor="#10b981" />
-            <stop offset="100%" stopColor="#7c3aed" />
+          <linearGradient id="hi-grad-light" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#2563eb" />
+            <stop offset="100%" stopColor="#6366f1" />
           </linearGradient>
-          <linearGradient id="h-panel" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="rgb(255 255 255 / 0.95)" />
-            <stop offset="100%" stopColor="rgb(248 250 252 / 0.88)" />
+          <linearGradient id="hi-grad-dark" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#22d3ee" />
+            <stop offset="100%" stopColor="#34d399" />
           </linearGradient>
-          <linearGradient id="h-panel-dark" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="rgb(15 23 42 / 0.92)" />
-            <stop offset="100%" stopColor="rgb(2 6 23 / 0.85)" />
+          <linearGradient id="hi-sol-light" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#1e3a8a" />
+            <stop offset="100%" stopColor="#312e81" />
           </linearGradient>
-          <radialGradient id="h-node-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#22d3ee" stopOpacity="0" />
-          </radialGradient>
-          <filter id="h-soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="4" stdDeviation="6" floodOpacity="0.12" />
+          <linearGradient id="hi-sol-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#0e7490" />
+            <stop offset="100%" stopColor="#065f46" />
+          </linearGradient>
+          <linearGradient id="hi-panel" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#f8fafc" />
+            <stop offset="100%" stopColor="#ffffff" />
+          </linearGradient>
+          <linearGradient id="hi-panel-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#0f172a" />
+            <stop offset="100%" stopColor="#020617" />
+          </linearGradient>
+          <filter id="hi-shadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="12" stdDeviation="16" floodColor="#0f172a" floodOpacity="0.08" />
+            <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="#0f172a" floodOpacity="0.05" />
           </filter>
-          <filter id="h-glow" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="5" result="b" />
-            <feMerge>
-              <feMergeNode in="b" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
+          <pattern id="hi-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path
+              d="M20 0H0V20"
+              fill="none"
+              className="stroke-slate-300/35 dark:stroke-white/[0.04]"
+              strokeWidth="0.5"
+            />
+          </pattern>
         </defs>
+
         <rect
-          x="20"
-          y="20"
-          width="400"
-          height="340"
-          rx="30"
-          className="fill-[url(#h-panel)] stroke-slate-300/90 dark:fill-[url(#h-panel-dark)] dark:stroke-white/12"
+          x="16"
+          y="16"
+          width="408"
+          height="368"
+          rx="28"
+          className="fill-[url(#hi-panel)] stroke-slate-300/90 dark:fill-[url(#hi-panel-dark)] dark:stroke-white/10"
           strokeWidth="1.25"
-          filter="url(#h-soft-shadow)"
-        />
-        {/* Layer bands */}
-        <rect
-          x="36"
-          y="44"
-          width="368"
-          height="56"
-          rx="12"
-          className="fill-cyan-500/[0.06] stroke-cyan-500/15 dark:fill-cyan-400/[0.08] dark:stroke-cyan-400/20"
-          strokeWidth="1"
+          filter="url(#hi-shadow)"
         />
         <rect
-          x="36"
-          y="268"
-          width="368"
-          height="76"
-          rx="12"
-          className="fill-emerald-500/[0.05] stroke-emerald-500/12 dark:fill-emerald-400/[0.07] dark:stroke-emerald-400/18"
+          x="16"
+          y="16"
+          width="408"
+          height="368"
+          rx="28"
+          fill="url(#hi-grid)"
+          className="pointer-events-none opacity-[0.45] dark:opacity-[0.35]"
+        />
+
+        {/* Edge plane */}
+        <rect
+          x={edgePanel.x}
+          y={edgePanel.y}
+          width={edgePanel.w}
+          height={edgePanel.h}
+          rx="16"
+          className="fill-blue-50/95 stroke-blue-200/90 dark:fill-cyan-500/[0.12] dark:stroke-cyan-400/25"
           strokeWidth="1"
         />
         <text
           x="48"
-          y="74"
-          className="fill-cyan-700 font-mono text-[9px] font-semibold uppercase tracking-widest dark:fill-cyan-300"
+          y="58"
+          className="fill-blue-950 font-mono text-[10px] font-bold uppercase tracking-[0.2em] dark:fill-cyan-200"
         >
           Edge plane
         </text>
-        <text
-          x="48"
-          y="298"
-          className="fill-emerald-800 font-mono text-[9px] font-semibold uppercase tracking-widest dark:fill-emerald-300"
-        >
-          Dedicated capacity
-        </text>
-        {/* Animated mesh */}
-        <g opacity="0.92" stroke="url(#h-grad)" strokeWidth="1.35" fill="none" strokeLinecap="round">
-          <path className="gb-mesh-animated" d="M88 128 L220 178 L352 128" />
-          <path className="gb-mesh-animated" d="M88 248 L220 198 L352 248" />
-          <path className="gb-mesh-animated" d="M88 128 L88 248" />
-          <path className="gb-mesh-animated" d="M352 128 L352 248" />
-          <path className="gb-mesh-animated" d="M220 178 L220 112" />
-          <path className="gb-mesh-animated" d="M220 178 L220 308" />
+
+        {/* Trunk + fan connectors */}
+        <g className="dark:hidden">
+          {trunkPathsLight.map((d, i) => (
+            <path
+              key={`t-l-${i}`}
+              d={d}
+              fill="none"
+              stroke="url(#hi-grad-light)"
+              strokeWidth="1.75"
+              strokeLinejoin="round"
+              strokeLinecap="round"
+              className="gb-mesh-animated opacity-90"
+            />
+          ))}
+          {fanPathsLight.map((d, i) => (
+            <path
+              key={`f-l-${i}`}
+              d={d}
+              fill="none"
+              stroke="url(#hi-grad-light)"
+              strokeWidth="1.75"
+              strokeLinejoin="round"
+              strokeLinecap="round"
+              className="gb-mesh-animated opacity-90"
+            />
+          ))}
         </g>
-        {/* Client nodes */}
-        <g className="text-slate-500 dark:text-slate-300">
-          <circle cx="88" cy="128" r="16" className="fill-white stroke-current dark:fill-slate-800" strokeWidth="1.1" />
-          <circle cx="352" cy="128" r="16" className="fill-white stroke-current dark:fill-slate-800" strokeWidth="1.1" />
-          <circle cx="88" cy="248" r="16" className="fill-white stroke-current dark:fill-slate-800" strokeWidth="1.1" />
-          <circle cx="352" cy="248" r="16" className="fill-white stroke-current dark:fill-slate-800" strokeWidth="1.1" />
-          <circle cx="220" cy="112" r="13" className="fill-white stroke-current dark:fill-slate-800" strokeWidth="1.1" />
-          <circle cx="220" cy="308" r="13" className="fill-white stroke-current dark:fill-slate-800" strokeWidth="1.1" />
+        <g className="hidden dark:block">
+          {trunkPathsLight.map((d, i) => (
+            <path
+              key={`t-d-${i}`}
+              d={d}
+              fill="none"
+              stroke="url(#hi-grad-dark)"
+              strokeWidth="1.75"
+              strokeLinejoin="round"
+              strokeLinecap="round"
+              className="gb-mesh-animated opacity-88"
+            />
+          ))}
+          {fanPathsLight.map((d, i) => (
+            <path
+              key={`f-d-${i}`}
+              d={d}
+              fill="none"
+              stroke="url(#hi-grad-dark)"
+              strokeWidth="1.75"
+              strokeLinejoin="round"
+              strokeLinecap="round"
+              className="gb-mesh-animated opacity-88"
+            />
+          ))}
         </g>
-        {/* Hub */}
-        <circle cx="220" cy="178" r="48" fill="url(#h-node-glow)" className="gb-orbit-pulse" />
-        <circle
-          cx="220"
-          cy="178"
-          r="34"
-          fill="url(#h-grad)"
-          fillOpacity="0.2"
-          filter="url(#h-glow)"
+
+        {/* SOL core — horizontal execution capsule (not a radial hub) */}
+        <rect
+          x={sol.cx - sol.w / 2}
+          y={sol.y - sol.h / 2}
+          width={sol.w}
+          height={sol.h}
+          rx={sol.rx}
+          className="fill-[url(#hi-sol-light)] stroke-blue-400/50 dark:fill-[url(#hi-sol-dark)] dark:stroke-emerald-400/45"
+          strokeWidth="1.25"
         />
-        <circle
-          cx="220"
-          cy="178"
-          r="24"
-          className="fill-white stroke-cyan-500/50 dark:fill-slate-950 dark:stroke-cyan-400/60"
-          strokeWidth="1.6"
+        <line
+          x1={sol.cx - 28}
+          y1={sol.y}
+          x2={sol.cx + 28}
+          y2={sol.y}
+          className="stroke-white/25 dark:stroke-white/20"
+          strokeWidth="1"
+          strokeDasharray="3 4"
         />
         <text
-          x="220"
-          y="184"
+          x={sol.cx}
+          y={sol.y + 5}
           textAnchor="middle"
-          className="fill-slate-800 font-mono text-[12px] font-bold dark:fill-cyan-50"
+          className="fill-white font-mono text-[13px] font-bold tracking-[0.12em] dark:fill-white"
         >
           SOL
         </text>
+
+        {/* Dedicated capacity */}
+        <rect
+          x={dedicated.rect.x}
+          y={dedicated.rect.y}
+          width={dedicated.rect.w}
+          height={dedicated.rect.h}
+          rx="16"
+          className="fill-slate-100/95 stroke-indigo-200/80 dark:fill-emerald-500/[0.1] dark:stroke-emerald-400/22"
+          strokeWidth="1"
+        />
+
+        {/* Edge pills */}
+        {edge.pills.map((p) => {
+          const h = 26
+          return (
+            <g key={p.id}>
+              <rect
+                x={p.x - p.w / 2}
+                y={edge.y - h / 2}
+                width={p.w}
+                height={h}
+                rx="9"
+                className="fill-white/95 stroke-blue-500/45 dark:fill-slate-900/90 dark:stroke-cyan-400/35"
+                strokeWidth="1.1"
+              />
+              <text
+                x={p.x}
+                y={edge.y + 4}
+                textAnchor="middle"
+                className="fill-slate-800 font-mono text-[10px] font-semibold uppercase tracking-wide dark:fill-slate-100"
+              >
+                {p.label}
+              </text>
+            </g>
+          )
+        })}
+
+        {/* Dedicated pills */}
+        {dedicated.pills.map((p) => {
+          const h = 26
+          return (
+            <g key={p.id}>
+              <rect
+                x={p.x - p.w / 2}
+                y={dedicated.rowY - h / 2}
+                width={p.w}
+                height={h}
+                rx="9"
+                className="fill-white/95 stroke-indigo-400/50 dark:fill-slate-900/90 dark:stroke-emerald-400/40"
+                strokeWidth="1.1"
+              />
+              <text
+                x={p.x}
+                y={dedicated.rowY + 4}
+                textAnchor="middle"
+                className="fill-slate-800 font-mono text-[10px] font-semibold uppercase tracking-wide dark:fill-slate-100"
+              >
+                {p.label}
+              </text>
+            </g>
+          )
+        })}
         <text
-          x="88"
-          y="162"
-          textAnchor="middle"
-          className="fill-slate-600 font-mono text-[9px] font-semibold uppercase dark:fill-slate-400"
+          x={dedicated.labelX}
+          y={dedicated.labelY}
+          textAnchor="start"
+          className="fill-indigo-950 font-mono text-[10px] font-bold uppercase tracking-[0.18em] dark:fill-emerald-200"
         >
-          HFT
-        </text>
-        <text
-          x="352"
-          y="162"
-          textAnchor="middle"
-          className="fill-slate-600 font-mono text-[9px] font-semibold uppercase dark:fill-slate-400"
-        >
-          MM
-        </text>
-        <text
-          x="88"
-          y="282"
-          textAnchor="middle"
-          className="fill-slate-600 font-mono text-[9px] font-semibold uppercase dark:fill-slate-400"
-        >
-          Apps
-        </text>
-        <text
-          x="352"
-          y="282"
-          textAnchor="middle"
-          className="fill-slate-600 font-mono text-[9px] font-semibold uppercase dark:fill-slate-400"
-        >
-          MEV
-        </text>
-        <text
-          x="220"
-          y="96"
-          textAnchor="middle"
-          className="fill-slate-700 font-mono text-[10px] font-semibold uppercase tracking-wide dark:fill-slate-200"
-        >
-          Feeds
-        </text>
-        <text
-          x="220"
-          y="334"
-          textAnchor="middle"
-          className="fill-slate-700 font-mono text-[10px] font-semibold uppercase tracking-wide dark:fill-slate-200"
-        >
-          Routing
+          Dedicated capacity
         </text>
       </svg>
     </div>

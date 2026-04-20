@@ -18,6 +18,8 @@ export type StackTopicNavItem = {
   /** React Router path */
   to: string
   label: string
+  /** Shown under the title on the stack hub */
+  teaser: string
 }
 
 export function stackTopicPath(topicId: string): string {
@@ -30,11 +32,14 @@ export const stackTopicNavItems: StackTopicNavItem[] = [
     id: a.id,
     to: stackTopicPath(a.id),
     label: MENU_LABEL[a.id] ?? a.title,
+    teaser: a.hubTeaser,
   })),
   {
     id: 'pricing-table',
     to: stackTopicPath('pricing-table'),
     label: 'Pricing table',
+    teaser:
+      'Line-item SKUs and bundle anchors—copy-friendly for procurement slides and appendixes.',
   },
 ]
 

@@ -5,7 +5,7 @@
 export function TailDistributionGraphic() {
   return (
     <figure className="rounded-2xl border border-slate-200/90 bg-gradient-to-b from-white via-slate-50/90 to-white p-5 shadow-sm dark:border-white/10 dark:from-slate-900/70 dark:via-slate-950/50 dark:to-slate-900/40">
-      <figcaption className="font-mono text-xs font-medium uppercase tracking-wide text-cyan-700 dark:text-cyan-300">
+      <figcaption className="font-mono text-xs font-medium uppercase tracking-wide text-blue-800 dark:text-cyan-300">
         Illustrative latency spread (example only)
       </figcaption>
       <p className="mt-1 text-xs text-slate-500 dark:text-slate-500">
@@ -13,7 +13,7 @@ export function TailDistributionGraphic() {
       </p>
       <div className="mt-3 flex flex-wrap gap-4 text-[10px]">
         <span className="inline-flex items-center gap-2 text-slate-700 dark:text-slate-300">
-          <span className="size-2.5 rounded-sm bg-cyan-500 shadow-sm shadow-cyan-500/30" aria-hidden />
+          <span className="size-2.5 rounded-sm bg-blue-600 shadow-sm shadow-blue-600/25 dark:bg-cyan-500 dark:shadow-cyan-500/30" aria-hidden />
           Dedicated (example)
         </span>
         <span className="inline-flex items-center gap-2 text-slate-600 dark:text-slate-400">
@@ -28,7 +28,11 @@ export function TailDistributionGraphic() {
         aria-label="Schematic chart: dedicated endpoint curve is tighter than shared pool"
       >
         <defs>
-          <linearGradient id="td-dedicated" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id="td-dedicated-light" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="rgb(37 99 235)" stopOpacity="0.38" />
+            <stop offset="100%" stopColor="rgb(37 99 235)" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="td-dedicated-dark" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="rgb(6 182 212)" stopOpacity="0.42" />
             <stop offset="100%" stopColor="rgb(6 182 212)" stopOpacity="0" />
           </linearGradient>
@@ -78,7 +82,7 @@ export function TailDistributionGraphic() {
             y1="8"
             x2="200"
             y2="172"
-            className="stroke-cyan-500/25 dark:stroke-cyan-400/20"
+            className="stroke-blue-500/20 dark:stroke-cyan-400/20"
             strokeWidth="1"
             strokeDasharray="4 5"
           />
@@ -104,15 +108,20 @@ export function TailDistributionGraphic() {
           />
           <path
             d="M0 170 C80 164 140 94 200 82 C260 70 320 122 360 130 L360 172 L0 172 Z"
-            fill="url(#td-dedicated)"
+            fill="url(#td-dedicated-light)"
+            className="dark:hidden"
+          />
+          <path
+            d="M0 170 C80 164 140 94 200 82 C260 70 320 122 360 130 L360 172 L0 172 Z"
+            fill="url(#td-dedicated-dark)"
+            className="hidden dark:block"
           />
           <path
             d="M0 170 C80 164 140 94 200 82 C260 70 320 122 360 130"
             fill="none"
-            stroke="rgb(6 182 212)"
             strokeWidth="2.6"
             strokeLinejoin="round"
-            className="dark:stroke-cyan-400"
+            className="stroke-blue-600 dark:stroke-cyan-400"
           />
           <text
             x="0"

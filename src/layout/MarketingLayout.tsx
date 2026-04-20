@@ -20,13 +20,17 @@ export function MarketingLayout() {
   }, [pathname, hash])
 
   return (
-    <div className="relative isolate min-h-svh overflow-x-hidden bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-200">
+    <div className="relative isolate min-h-svh overflow-x-hidden bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-200">
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(ellipse_80%_55%_at_50%_-8%,rgba(6,182,212,0.18),transparent)] dark:bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(34,211,238,0.22),transparent)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[640px] bg-[radial-gradient(ellipse_85%_58%_at_50%_-12%,rgba(37,99,235,0.14),transparent_58%)] dark:bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(34,211,238,0.22),transparent)]"
         aria-hidden
       />
       <div
-        className="pointer-events-none absolute inset-x-0 top-44 h-px bg-gradient-to-r from-transparent via-cyan-500/35 to-transparent dark:via-cyan-500/40"
+        className="pointer-events-none absolute inset-x-0 top-[28rem] h-[420px] bg-[radial-gradient(ellipse_70%_50%_at_70%_0%,rgba(99,102,241,0.1),transparent_62%)] opacity-90 dark:hidden"
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 top-44 h-px bg-gradient-to-r from-transparent via-blue-500/35 to-transparent dark:via-cyan-500/40"
         aria-hidden
       />
 

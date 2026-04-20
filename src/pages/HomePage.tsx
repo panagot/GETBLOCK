@@ -20,7 +20,7 @@ import { GETBLOCK_LINKS } from '../data/getblockResources'
 
 function IconBadge({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex size-10 items-center justify-center rounded-lg border border-cyan-600/20 bg-cyan-50 text-cyan-700 dark:border-cyan-500/25 dark:bg-cyan-500/10 dark:text-cyan-300">
+    <span className="inline-flex size-10 items-center justify-center rounded-lg border border-blue-600/30 bg-blue-50 text-blue-900 shadow-sm shadow-blue-900/10 dark:border-cyan-500/25 dark:bg-cyan-500/10 dark:text-cyan-300 dark:shadow-none">
       {children}
     </span>
   )
@@ -35,7 +35,7 @@ export function HomePage() {
       >
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-10">
           <div>
-            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-600/15 bg-cyan-50 px-3 py-1 text-xs font-medium uppercase tracking-wider text-cyan-800 dark:border-cyan-500/20 dark:bg-cyan-500/5 dark:text-cyan-200">
+            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-600/25 bg-blue-50/90 px-3 py-1 text-xs font-medium uppercase tracking-wider text-blue-950 shadow-sm shadow-blue-900/10 dark:border-cyan-500/20 dark:bg-cyan-500/5 dark:text-cyan-200 dark:shadow-none">
               <Sparkles className="size-3.5" aria-hidden />
               Tier 1 blockchain infrastructure
             </p>
@@ -46,25 +46,17 @@ export function HomePage() {
               Dedicated, low-latency Solana infrastructure built for execution
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-              GetBlock powers developers, HFT traders, MEV searchers, and market
-              makers with{' '}
-              <span className="font-medium text-slate-800 dark:text-slate-200">
-                StreamFirst
-              </span>
-              ,{' '}
-              <span className="font-medium text-slate-800 dark:text-slate-200">
-                LandFirst
-              </span>
-              ,{' '}
-              <span className="font-medium text-slate-800 dark:text-slate-200">
-                TradeFirst
-              </span>
-              , and{' '}
-              <span className="font-medium text-slate-800 dark:text-slate-200">
-                IndexFirst
-              </span>
-              —plus dedicated RPC—so your stack stays fast, modular, and
-              production-grade under load.
+              GetBlock helps desks and apps ship on Solana with modular pieces you can
+              mix and match:{' '}
+              <span className="font-medium text-slate-800 dark:text-slate-200">StreamFirst</span>{' '}
+              (earlier data),{' '}
+              <span className="font-medium text-slate-800 dark:text-slate-200">LandFirst</span>{' '}
+              (smarter routing),{' '}
+              <span className="font-medium text-slate-800 dark:text-slate-200">TradeFirst</span>{' '}
+              (full trading stack), and{' '}
+              <span className="font-medium text-slate-800 dark:text-slate-200">IndexFirst</span>{' '}
+              (history &amp; ETL)—plus dedicated RPC when you need isolation from noisy
+              neighbors.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
@@ -83,10 +75,12 @@ export function HomePage() {
               </a>
             </div>
           </div>
-          <HeroInfraGraphic />
+          <div className="relative rounded-[1.75rem] border border-slate-200/95 bg-gradient-to-br from-slate-50 via-white to-indigo-50/40 p-4 shadow-[0_28px_80px_-28px_rgba(15,23,42,0.18)] ring-1 ring-slate-300/60 sm:p-5 dark:border-white/10 dark:bg-gradient-to-br dark:from-slate-900/55 dark:via-slate-950/35 dark:to-cyan-950/20 dark:shadow-[0_28px_70px_-28px_rgba(0,0,0,0.55)] dark:ring-white/10">
+            <HeroInfraGraphic />
+          </div>
         </div>
         <dl className="mt-14 grid gap-6 sm:grid-cols-3 lg:mt-20">
-          <div className="rounded-xl border border-slate-200/90 bg-white/80 p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-md shadow-slate-900/[0.06] dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none">
             <dt className="font-mono text-xs uppercase tracking-wide text-slate-500 dark:text-slate-500">
               Execution posture
             </dt>
@@ -95,7 +89,7 @@ export function HomePage() {
               latency-sensitive workflows.
             </dd>
           </div>
-          <div className="rounded-xl border border-slate-200/90 bg-white/80 p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-md shadow-slate-900/[0.06] dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none">
             <dt className="font-mono text-xs uppercase tracking-wide text-slate-500 dark:text-slate-500">
               Dedicated footprint
             </dt>
@@ -104,7 +98,7 @@ export function HomePage() {
               contention on shared pools.
             </dd>
           </div>
-          <div className="rounded-xl border border-slate-200/90 bg-white/80 p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-md shadow-slate-900/[0.06] dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none">
             <dt className="font-mono text-xs uppercase tracking-wide text-slate-500 dark:text-slate-500">
               Modular stack
             </dt>
@@ -125,20 +119,20 @@ export function HomePage() {
         </div>
         <div className="relative mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-10 gap-y-6 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
-            <ShieldCheck className="size-5 text-emerald-600 dark:text-emerald-400" aria-hidden />
-            Enterprise-grade reliability focus
+            <ShieldCheck className="size-5 text-indigo-600 dark:text-emerald-400" aria-hidden />
+            Built for production uptime targets
           </div>
           <div className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
-            <Globe2 className="size-5 text-cyan-600 dark:text-cyan-400" aria-hidden />
-            Global placement options
+            <Globe2 className="size-5 text-blue-600 dark:text-cyan-400" aria-hidden />
+            Regions you can place next to your desk
           </div>
           <div className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
             <Cpu className="size-5 text-violet-600 dark:text-violet-400" aria-hidden />
-            Solana-specialized operations
+            Solana-native ops and support paths
           </div>
           <div className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
             <Layers3 className="size-5 text-amber-600 dark:text-amber-400" aria-hidden />
-            Modular execution building blocks
+            Add routing, feeds, and plugins as you grow
           </div>
         </div>
       </section>
@@ -151,17 +145,17 @@ export function HomePage() {
           <div className="max-w-2xl">
             <h2
               id="pipeline-heading"
-              className="text-sm font-semibold uppercase tracking-wider text-cyan-700 dark:text-cyan-300"
+              className="text-sm font-semibold uppercase tracking-wider text-blue-800 dark:text-cyan-300"
             >
               Execution pipeline
             </h2>
             <p className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
               From your stack to dedicated Solana capacity
             </p>
-            <p className="mt-3 text-slate-600 dark:text-slate-400">
-              A clear separation between edge services and dedicated node capacity
-              helps teams debug latency, tune routing, and scale without
-              re-architecting the entire path.
+            <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-400">
+              Split the noisy edge (APIs, websockets, routing) from the quiet core
+              (dedicated Solana). That split makes latency easier to reason about—and
+              upgrades less scary.
             </p>
           </div>
           <div className="mt-10 overflow-x-auto rounded-2xl border border-slate-200/90 bg-slate-50/80 p-4 sm:p-6 dark:border-white/10 dark:bg-slate-900/50">
@@ -181,17 +175,35 @@ export function HomePage() {
           >
             Solana execution stack — dedicated pages
           </h2>
-          <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-400">
-            HFT/MEV, StreamFirst, LandFirst, benchmarks, SLAs, plugins, pricing,
-            and more each live on their own route—ideal for sharing in threads,
-            decks, and partner follow-ups.
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-400">
+            Each topic has its own URL with deeper narrative, schematic figures where they
+            help (latency bars, LandFirst routing, pipeline diagrams, tail-risk charts), and
+            a reviewer checklist—built for threads, Looms, RFP appendixes, or a single link in
+            a pitch email.
           </p>
+          <ul className="mt-5 max-w-2xl list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            <li>
+              <strong className="font-medium text-slate-800 dark:text-slate-200">Hub</strong>{' '}
+              lists one-line teasers for every angle plus the line-item pricing table.
+            </li>
+            <li>
+              <strong className="font-medium text-slate-800 dark:text-slate-200">Topic pages</strong>{' '}
+              pair claims with “before you post” notes and outbound links to GetBlock hubs,
+              blogs, and CompareNodes where relevant.
+            </li>
+          </ul>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               to="/stack"
               className="inline-flex items-center justify-center rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100"
             >
               Open stack hub
+            </Link>
+            <Link
+              to="/stack/benchmarks"
+              className="inline-flex items-center justify-center rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-medium text-slate-800 transition-colors hover:bg-white dark:border-white/15 dark:text-white dark:hover:bg-white/5"
+            >
+              Example: Benchmarks + charts
             </Link>
             <Link
               to="/stack/hft-mev"
@@ -226,7 +238,7 @@ export function HomePage() {
 
         <div className="mt-12 grid gap-8 lg:grid-cols-2">
           <figure className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/[0.02] dark:shadow-none lg:p-8">
-            <figcaption className="font-mono text-xs font-medium uppercase tracking-wide text-cyan-700 dark:text-cyan-300">
+            <figcaption className="font-mono text-xs font-medium uppercase tracking-wide text-blue-800 dark:text-cyan-300">
               Illustrative relative latency (example only)
             </figcaption>
             <p className="mt-2 text-sm text-slate-500 dark:text-slate-500">
@@ -237,7 +249,7 @@ export function HomePage() {
               <div>
                 <div className="flex justify-between text-sm text-slate-700 dark:text-slate-300">
                   <span>Dedicated endpoint (example profile)</span>
-                  <span className="font-mono text-cyan-700 dark:text-cyan-300">
+                  <span className="font-mono text-blue-800 dark:text-cyan-300">
                     Lower
                   </span>
                 </div>
@@ -246,7 +258,7 @@ export function HomePage() {
                   role="img"
                   aria-label="Illustrative bar: dedicated endpoint shows shorter relative latency than shared pool"
                 >
-                  <div className="h-full w-[32%] rounded-full bg-gradient-to-r from-cyan-600 to-emerald-500 dark:from-cyan-500 dark:to-emerald-400" />
+                  <div className="h-full w-[32%] rounded-full bg-gradient-to-r from-blue-600 to-indigo-500 dark:from-cyan-500 dark:to-emerald-400" />
                 </div>
               </div>
               <div>
@@ -386,7 +398,7 @@ export function HomePage() {
         aria-labelledby="infra-heading"
       >
         <div
-          className="pointer-events-none absolute -right-24 top-24 size-[420px] rounded-full bg-cyan-400/10 blur-3xl dark:bg-cyan-500/15"
+          className="pointer-events-none absolute -right-24 top-24 size-[420px] rounded-full bg-blue-400/10 blur-3xl dark:bg-cyan-500/15"
           aria-hidden
         />
         <div className="relative">
@@ -403,7 +415,7 @@ export function HomePage() {
           </p>
           <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <li className="rounded-xl border border-slate-200/90 bg-white/90 p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.02] dark:shadow-none">
-              <Radio className="mb-3 size-5 text-cyan-600 dark:text-cyan-400" aria-hidden />
+              <Radio className="mb-3 size-5 text-blue-600 dark:text-cyan-400" aria-hidden />
               <h3 className="font-semibold text-slate-900 dark:text-white">
                 HTTP / JSON-RPC
               </h3>
@@ -413,7 +425,7 @@ export function HomePage() {
               </p>
             </li>
             <li className="rounded-xl border border-slate-200/90 bg-white/90 p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.02] dark:shadow-none">
-              <Activity className="mb-3 size-5 text-emerald-600 dark:text-emerald-400" aria-hidden />
+              <Activity className="mb-3 size-5 text-indigo-600 dark:text-emerald-400" aria-hidden />
               <h3 className="font-semibold text-slate-900 dark:text-white">
                 WebSocket subscriptions
               </h3>
@@ -469,7 +481,7 @@ export function HomePage() {
 
       <section
         id="contact"
-        className="border-t border-slate-200/90 bg-gradient-to-b from-cyan-500/10 to-transparent py-20 dark:border-white/5 dark:from-cyan-500/10"
+        className="border-t border-slate-200/90 bg-gradient-to-b from-blue-600/[0.07] to-transparent py-20 dark:border-white/5 dark:from-cyan-500/10"
         aria-labelledby="cta-heading"
       >
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">

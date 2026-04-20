@@ -13,8 +13,8 @@ export function LatencyBenchmarkBars() {
   const maxMs = 100
 
   return (
-    <figure className="rounded-2xl border border-slate-200/90 bg-gradient-to-br from-white via-slate-50/80 to-cyan-50/30 p-5 shadow-sm dark:border-white/10 dark:from-slate-900/70 dark:via-slate-950/50 dark:to-cyan-950/20 dark:shadow-none sm:p-6">
-      <figcaption className="font-mono text-xs font-semibold uppercase tracking-wide text-cyan-700 dark:text-cyan-300">
+    <figure className="rounded-2xl border border-slate-200/90 bg-gradient-to-br from-white via-slate-50/80 to-indigo-50/35 p-5 shadow-sm dark:border-white/10 dark:from-slate-900/70 dark:via-slate-950/50 dark:to-cyan-950/20 dark:shadow-none sm:p-6">
+      <figcaption className="font-mono text-xs font-semibold uppercase tracking-wide text-blue-800 dark:text-cyan-300">
         Published latency highlights (representative)
       </figcaption>
       <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
@@ -22,7 +22,7 @@ export function LatencyBenchmarkBars() {
         by{' '}
         <a
           href={GETBLOCK_LINKS.compareNodesSolanaMainnet}
-          className="font-medium text-cyan-700 underline-offset-2 hover:underline dark:text-cyan-300"
+          className="font-medium text-blue-700 underline-offset-2 hover:underline dark:text-cyan-300"
           target="_blank"
           rel="noreferrer"
         >
@@ -31,7 +31,7 @@ export function LatencyBenchmarkBars() {
         . See also{' '}
         <a
           href={GETBLOCK_LINKS.blogSolanaLatencyEurope}
-          className="text-cyan-700 underline-offset-2 hover:underline dark:text-cyan-300"
+          className="text-blue-700 underline-offset-2 hover:underline dark:text-cyan-300"
           target="_blank"
           rel="noreferrer"
         >
@@ -46,7 +46,7 @@ export function LatencyBenchmarkBars() {
               <span className="font-medium text-slate-800 dark:text-slate-100">
                 {row.label}
               </span>
-              <span className="font-mono text-xs text-cyan-700 dark:text-cyan-300">
+              <span className="font-mono text-xs text-blue-800 dark:text-cyan-300">
                 {row.note}
               </span>
             </div>
@@ -56,7 +56,7 @@ export function LatencyBenchmarkBars() {
                 role="presentation"
               >
                 <div
-                  className="gb-latency-shine relative h-full rounded-full bg-gradient-to-r from-cyan-600 via-emerald-500 to-cyan-500 shadow-inner shadow-cyan-900/10 dark:from-cyan-500 dark:via-emerald-400 dark:to-cyan-400"
+                  className="gb-latency-shine relative h-full rounded-full bg-gradient-to-r from-blue-600 via-indigo-500 to-blue-500 shadow-inner shadow-blue-900/10 dark:from-cyan-500 dark:via-emerald-400 dark:to-cyan-400"
                   style={{ width: `${Math.min(100, (row.ms / maxMs) * 100)}%` }}
                 >
                   <span className="sr-only">{row.ms}ms scale</span>

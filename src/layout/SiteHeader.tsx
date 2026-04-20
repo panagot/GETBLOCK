@@ -4,9 +4,11 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ThemeToggle } from '../components/ThemeToggle'
+import { GETBLOCK_LINKS } from '../data/getblockResources'
 import { stackTopicNavItems } from '../data/stackTopicNav'
 
 const pageSectionLinks = [
+  { to: '/#resources', label: 'References' },
   { to: '/#performance', label: 'Performance' },
   { to: '/#use-cases', label: 'Use cases' },
   { to: '/#infrastructure', label: 'Infrastructure' },
@@ -104,7 +106,7 @@ function StackNavMenu({ stackActive }: { stackActive: boolean }) {
               <Link
                 role="menuitem"
                 to="/stack"
-                className="block px-3 py-2.5 text-sm font-medium text-slate-800 transition-colors hover:bg-cyan-50 hover:text-cyan-950 dark:text-slate-200 dark:hover:bg-cyan-950/40 dark:hover:text-cyan-50"
+                className="block px-3 py-2.5 text-sm font-medium text-slate-800 transition-colors hover:bg-blue-50 hover:text-blue-950 dark:text-slate-200 dark:hover:bg-cyan-950/40 dark:hover:text-cyan-50"
                 onClick={close}
               >
                 All topics (hub)
@@ -241,7 +243,7 @@ function MobileNavDrawer({
               to="/stack"
               className={`block rounded-lg px-3 py-2.5 text-sm ${
                 pathname === '/stack' || pathname.startsWith('/stack/')
-                  ? 'bg-cyan-50 font-medium text-cyan-900 dark:bg-cyan-950/40 dark:text-cyan-100'
+                  ? 'bg-blue-50 font-medium text-blue-950 dark:bg-cyan-950/40 dark:text-cyan-100'
                   : 'text-slate-800 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-white/5'
               }`}
               onClick={onClose}
@@ -278,13 +280,13 @@ function MobileNavDrawer({
           ))}
         </ul>
         <a
-          href="https://getblock.io/"
-          className="mt-6 block rounded-lg border border-slate-200 px-3 py-2.5 text-center text-sm text-slate-700 dark:border-white/10 dark:text-slate-200"
+          href={GETBLOCK_LINKS.solanaHub}
+          className="mt-6 block rounded-lg border border-slate-200 px-3 py-2.5 text-center text-sm font-medium text-blue-800 dark:border-white/10 dark:text-cyan-100"
           target="_blank"
           rel="noreferrer"
           onClick={onClose}
         >
-          Explore getblock.io
+          Explore Solana on GetBlock
         </a>
       </nav>
     </div>
@@ -313,7 +315,7 @@ export function SiteHeader() {
   )
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/85 backdrop-blur-md dark:border-white/5 dark:bg-slate-950/80">
+    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/92 shadow-sm shadow-slate-900/[0.04] backdrop-blur-md dark:border-white/5 dark:bg-slate-950/80 dark:shadow-none">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-3 sm:px-6 sm:py-3.5 lg:px-8">
         <Link
           to="/"
@@ -321,7 +323,7 @@ export function SiteHeader() {
           className="flex min-w-0 shrink items-center gap-2.5 text-left font-semibold tracking-tight text-slate-900 transition-opacity hover:opacity-90 focus-visible:outline-offset-8 dark:text-white"
           aria-label="GETBLOCK — home"
         >
-          <span className="bg-gradient-to-r from-cyan-600 to-emerald-600 bg-clip-text font-mono text-sm font-bold tracking-[0.12em] text-transparent sm:text-base dark:from-cyan-400 dark:to-emerald-400">
+          <span className="bg-gradient-to-r from-blue-700 to-indigo-600 bg-clip-text font-mono text-sm font-bold tracking-[0.12em] text-transparent sm:text-base dark:from-cyan-400 dark:to-emerald-400">
             GETBLOCK
           </span>
           <span className="hidden h-4 w-px shrink-0 bg-slate-300 sm:block dark:bg-white/20" aria-hidden />
@@ -360,7 +362,7 @@ export function SiteHeader() {
 
           <Link
             to="/#contact"
-            className="hidden rounded-lg bg-gradient-to-r from-cyan-600 to-emerald-600 px-3 py-2 text-sm font-semibold text-white shadow-md shadow-cyan-600/20 transition-opacity hover:opacity-95 sm:inline-flex dark:from-cyan-500 dark:to-emerald-500 dark:text-slate-950 dark:shadow-cyan-500/25"
+            className="hidden rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-md shadow-blue-600/25 transition-opacity hover:opacity-95 sm:inline-flex dark:from-cyan-500 dark:to-emerald-500 dark:text-slate-950 dark:shadow-cyan-500/25"
           >
             <span className="hidden lg:inline">Get dedicated access</span>
             <span className="lg:hidden">Access</span>
@@ -371,7 +373,7 @@ export function SiteHeader() {
       <div className="border-t border-slate-200/90 px-4 py-2 dark:border-white/5 md:hidden">
         <Link
           to="/#contact"
-          className="flex w-full items-center justify-center rounded-lg bg-gradient-to-r from-cyan-600 to-emerald-600 py-2.5 text-sm font-semibold text-white dark:from-cyan-500 dark:to-emerald-500 dark:text-slate-950"
+          className="flex w-full items-center justify-center rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 py-2.5 text-sm font-semibold text-white dark:from-cyan-500 dark:to-emerald-500 dark:text-slate-950"
           onClick={closeMobile}
         >
           Get dedicated access
